@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "local-help",
+    "title": "Find local help in NSW",
+    "intro": "Looking for food, a public computer or help with a NSW government service? Start with the option that fits what you need.",
+    "sections": [
+      {
+        "heading": "Find food near you",
+        "text": "Open Ask Izzy, choose Food and enter your suburb or postcode. Contact the listed provider to check opening hours, whether you need to book and what to bring.",
+        "links": [
+          [
+            "Search Ask Izzy",
+            "https://askizzy.org.au/"
+          ]
+        ]
+      },
+      {
+        "heading": "Find a library or a public computer",
+        "text": "Use the State Library directory to find your local branch. Call the branch to ask about computer bookings, printing costs or help getting online.",
+        "links": [
+          [
+            "Find a public library in NSW",
+            "https://eresources.sl.nsw.gov.au/find-public-library-nsw"
+          ]
+        ]
+      },
+      {
+        "heading": "Speak to Service NSW",
+        "text": "Call 13 77 88 for help with a NSW government service. If you need an interpreter, stay on the line and tell the team member which language you speak.",
+        "links": [
+          [
+            "Service NSW contact options",
+            "https://www.service.nsw.gov.au/contact-us"
+          ]
+        ]
+      },
+      {
+        "heading": "What to ask before you travel",
+        "text": "“I'm in [suburb] and I need [kind of help]. Can I come today? Is there a cost? Do I need a booking or any documents?”",
+        "lines": [
+          "Service and phone",
+          "When and where to go"
+        ]
+      }
+    ],
+    "footer": "Service links checked 5 December 2026. Opening hours and availability can change."
+  },
+  {
+    "slug": "event-notice",
+    "title": "Community event notice",
+    "intro": "Give people enough information to decide whether they can come. Fill in the blanks before you print or share this notice.",
+    "sections": [
+      {
+        "heading": "What's happening?",
+        "lines": [
+          "Event name",
+          "What we'll do and who can come"
+        ]
+      },
+      {
+        "heading": "When and where?",
+        "lines": [
+          "Day, date, start time and finish time",
+          "Venue, street address and suburb",
+          "Entrance, nearest stop or drop-off point"
+        ]
+      },
+      {
+        "heading": "Cost and booking",
+        "lines": [
+          "Cost per person, or write “free”",
+          "How to book, including a phone option, or write “just come along”"
+        ]
+      },
+      {
+        "heading": "Access and questions",
+        "lines": [
+          "Step-free entry, toilets, seating or other access details you have checked",
+          "Organiser's public phone or email for questions or access requests"
+        ]
+      }
+    ],
+    "footer": "Share the completed wording as plain text alongside any poster image."
+  },
+  {
+    "slug": "volunteer-handover",
+    "title": "Volunteer shift handover",
+    "intro": "The outgoing and incoming volunteers can fill this in together. Use task names and role contacts. Keep personal details in your group's usual private record.",
+    "sections": [
+      {
+        "heading": "Shift details",
+        "lines": [
+          "Site or activity",
+          "Date, handover time and incoming role"
+        ]
+      },
+      {
+        "heading": "What does the next shift need to do first?",
+        "lines": [
+          "First action",
+          "Who owns it and when it is due",
+          "If it cannot be done, contact this role"
+        ]
+      },
+      {
+        "heading": "What changed during this shift?",
+        "lines": [
+          "Completed work, changes to opening hours or supplies running low",
+          "Where to find the supplies or the latest instructions"
+        ]
+      },
+      {
+        "heading": "Before the outgoing volunteer leaves",
+        "text": "Read back the first action and deadline. Agree who will follow up.",
+        "lines": [
+          "Next check-in time and role responsible"
+        ]
+      }
+    ],
+    "footer": "Keep the completed sheet with the shift team. Share the blank template freely."
+  }
+]
