@@ -16,7 +16,21 @@ Free tools and editable handouts for residents, neighbourhood groups and volunte
 | [Community event notice](event-notice.md) | An organiser needs to publish the cost, timing, access details and a contact in one place. PDF page 2. |
 | [Volunteer shift handover](volunteer-handover.md) | Two volunteers need to agree on the next task, its owner and its deadline. PDF page 3. |
 
-## Adapt the materials
+## Digital inclusion
+
+Print the [three-page digital inclusion pack](digital-inclusion/print-pack.pdf?raw=true) on A4 at actual size, or edit an individual sheet below.
+
+| Page | Editable sheet | Who can use it |
+| --- | --- | --- |
+| 1 | [Large-print shared computer sign-out](digital-inclusion/shared-computer-sign-out.md) | A library or community centre can record a loan and check the computer back in. |
+| 2 | [Prepare for volunteer device help](digital-inclusion/volunteer-device-help.md) | A visitor and volunteer can pick one task to practise and record the steps to try again at home. |
+| 3 | [Make phone text larger](digital-inclusion/enlarge-phone-text.md) | An iPhone or Android user can adjust the text, test it in a familiar app and change it back. |
+
+Venue volunteers can also [try the keyboard-only Device Desk walkthrough](DEVICE-DESK.md#keyboard-only-walkthrough) with the offline Hall fan demo.
+
+The printable pages read their wording from [digital-inclusion/sheets.json](digital-inclusion/sheets.json). When changing a published sheet, update both that file and its editable Markdown copy. After installing ReportLab, rebuild with `python build_print_pack.py digital-inclusion/sheets.json digital-inclusion/print-pack.pdf`.
+
+## Adapt a print pack
 
 Copy a text file and replace the prompts with local details. Add a phone option wherever possible so people can act on a printed copy. Keep completed handover forms and personal details off the public repository.
 

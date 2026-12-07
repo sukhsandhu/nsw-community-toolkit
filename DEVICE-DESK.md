@@ -16,6 +16,8 @@ The app starts with four fictional entries and stays offline in demo mode. Selec
 
 ## Connect your own venue
 
+Use the [keyboard-only walkthrough](#keyboard-only-walkthrough) to practise in the demo room before connecting.
+
 1. Pair the equipment with your Home Assistant installation using the manufacturer's supported integration. Confirm the device works in Home Assistant first. [Integration directory](https://www.home-assistant.io/integrations/)
 2. Use a Home Assistant account that has access to the relevant devices. Create a long-lived access token in that account's profile. [Authentication documentation](https://developers.home-assistant.io/docs/auth_api/#long-lived-access-token)
 3. In Device Desk choose **Connect to server**. Enter your server's base HTTPS address, including its port where needed, then enter the token. The app keeps the token in memory for the session. For repeat use, the app can read `HA_URL` and `HA_TOKEN` from the process environment when the address matches. Keep tokens out of shared files.
@@ -34,6 +36,19 @@ You can also launch with `python device_desk.py --device-pages my-devices.json`.
 The list shows entities the server exposes to your account. A physical device can have several entities. Lights, switches and fans with a known on/off state get power controls. Sensors, unavailable devices and other entity types appear as read-only. Add equipment through its supported Home Assistant integration. Equipment that has no integration needs its manufacturer's own controls.
 
 The panel has no background schedule. Controls act on the selected entity. Network requests run in a background thread and the display distinguishes the requested state from the reported state.
+
+## Keyboard-only walkthrough
+
+A volunteer opening a hall can check the fan from the keyboard. The demo starts with the fictional Hall fan off. It needs no server or credentials.
+
+1. Start `python device_desk.py`. With the window active, press **F6** to focus the device list. On first use the Hall fan is selected. Use the arrow keys to move between devices.
+2. Press **F7** to enlarge the list, controls and status text. Press it again to return to the original size. You can also tab to **Large type (F7)** and press **Space**. On a keyboard with media keys you may need to hold **Fn** with a function key.
+3. With the Hall fan selected and off, press **Tab** to reach **Turn on**, then **Space**. Read the fan's new state in its row and the reported state in the message below. **F5** refreshes the list and keeps the selected device when it is still available.
+4. Press **F6**, then **Down** three times to select **Hall temperature** in the demo. The power buttons are disabled for this sensor. Press **F6** whenever you want to return to the list.
+
+This lets a volunteer move straight back to the equipment list or reread its state without hunting for the mouse. Function keys change the display, refresh it or move focus. Power changes require a separate button press.
+
+Repeat the same keyboard sequence automatically on a computer with a graphical desktop using `python -m unittest -v test_keyboard`. A skipped display test means the keyboard sequence still needs to be checked on a desktop.
 
 ## Verify or adapt
 

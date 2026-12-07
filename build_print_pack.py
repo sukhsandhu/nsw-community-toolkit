@@ -35,21 +35,27 @@ def draw(canvas, sheet, count, number):
     canvas.setFont("Helvetica-Bold", 11)
     canvas.drawString(M + 40, H - 47, "NSW COMMUNITY TOOLKIT")
     width = W - 2 * M
+    minimum = sheet.get("minimum_text_size", 0)
+    def print_text(text, top, size, leading, color=INK, bold=False):
+        return paragraph(canvas, text, M, top, width, max(size, minimum),
+                         max(leading, minimum * 1.28), color, bold)
+
     y = paragraph(canvas, sheet["title"], M, H - 67, width, 29, 34, bold=True) - 9
-    y = paragraph(canvas, sheet["intro"], M, y, width, 13, 18, GREY) - 15
+    y = print_text(sheet["intro"], y, 13, 18, GREY) - 15
     for section in sheet["sections"]:
         canvas.setStrokeColor(colors.HexColor("#b1c2c3"))
         canvas.line(M, y, W - M, y)
-        y = paragraph(canvas, section["heading"], M, y - 9, width, 17, 21, TEAL, True) - 5
+        y = print_text(section["heading"], y - 9, 17, 21, TEAL, True) - 5
         if "text" in section:
-            y = paragraph(canvas, section["text"], M, y, width, 12.5, 17) - 8
+            y = print_text(section["text"], y, 12.5, 17) - 8
         for label, url in section.get("links", []):
             top = y
-            y = paragraph(canvas, url.removeprefix("https://").rstrip("/"), M, y, width, 11.5, 15, TEAL)
+            display = label if section.get("use_link_labels") else url.removeprefix("https://").rstrip("/")
+            y = print_text(display, y, 11.5, 15, TEAL)
             canvas.linkURL(url, (M, y - 1, W - M, top + 1), relative=0, thickness=0)
             y -= 10
         for label in section.get("lines", []):
-            y = paragraph(canvas, label, M, y, width, 11.5, 15, GREY) - 18
+            y = print_text(label, y, 11.5, 15, GREY) - max(18, minimum * 1.5)
             canvas.setStrokeColor(colors.HexColor("#82989b"))
             canvas.setLineWidth(0.65)
             canvas.line(M, y, W - M, y)
@@ -69,7 +75,10 @@ def build(sheets, output):
         raise ValueError("Provide a nonempty list of sheets")
     buffer = io.BytesIO()
     canvas = Canvas(buffer, pagesize=A4, invariant=1)
-    canvas.setTitle("NSW Community Toolkit | Community print pack")
+    pack_title = sheets[0].get("pack_title")
+    canvas.setTitle(pack_title or "NSW Community Toolkit | Community print pack")
+    if pack_title:
+        canvas.setCreator("Sukh Sandhu | NSW Community Toolkit")
     canvas.setAuthor("Sukh Sandhu")
     for number, sheet in enumerate(sheets, start=1):
         draw(canvas, sheet, len(sheets), number)

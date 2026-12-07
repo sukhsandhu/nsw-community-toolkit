@@ -149,7 +149,7 @@ class HomeAssistant:
 class Desk:
     def __init__(self, root, allow_local_http=False, pages_path=None):
         import tkinter as tk
-        from tkinter import ttk
+        from tkinter import font, ttk
 
         self.root = root
         self.allow_local_http = allow_local_http
@@ -164,10 +164,22 @@ class Desk:
         box.pack(fill="both", expand=True)
         self.mode = tk.StringVar(value="Demo room")
         self.status = tk.StringVar()
+        self.large_type = tk.BooleanVar(value=False)
+        self.style = ttk.Style(root)
+        self.fonts = [font.nametofont(name, root=root) for name in
+                      ("TkDefaultFont", "TkTextFont", "TkHeadingFont", "TkMenuFont")]
+        self.original_sizes = [face.cget("size") for face in self.fonts]
+        self.style.configure("Treeview", font="TkDefaultFont")
+        self.style.configure("Treeview.Heading", font="TkHeadingFont")
+        self.style.configure("TButton", font="TkDefaultFont")
+        self.style.configure("TCheckbutton", font="TkDefaultFont")
+        self.style.configure("TLabel", font="TkDefaultFont")
         header = ttk.Frame(box)
         header.pack(fill="x")
-        ttk.Label(header, textvariable=self.mode, font=("TkDefaultFont", 15, "bold")).pack(side="left")
+        ttk.Label(header, textvariable=self.mode, font="TkHeadingFont").pack(side="left")
         ttk.Button(header, text="Device web pages", command=self.open_directory).pack(side="right")
+        ttk.Checkbutton(header, text="Large type (F7)", variable=self.large_type,
+                        command=self.apply_type).pack(side="right", padx=8)
         grid = ttk.Frame(box)
         grid.pack(fill="both", expand=True, pady=10)
         self.tree = ttk.Treeview(grid, show="headings", columns=("device", "type", "state"), selectmode="browse")
@@ -186,11 +198,43 @@ class Desk:
         self.refresh = ttk.Button(bar, text="Refresh", command=lambda: self.fetch(self.api))
         self.connect = ttk.Button(bar, text="Connect to server", command=self.connection_dialog)
         self.demo = ttk.Button(bar, text="Demo room", command=lambda: self.fetch(Demo()))
-        for button in (self.on, self.off, self.refresh, self.connect, self.demo):
-            button.pack(side="left", padx=(0, 6))
-        ttk.Label(box, textvariable=self.status, wraplength=610).pack(anchor="w", pady=(9, 0))
+        for index, button in enumerate((self.on, self.off, self.refresh, self.connect, self.demo)):
+            button.grid(row=index // 3, column=index % 3, sticky="w", padx=(0, 6), pady=2)
+        ttk.Label(box, text="F6: device list    F5: refresh    F7: text size").pack(anchor="w", pady=(6, 0))
+        status_label = ttk.Label(box, textvariable=self.status, wraplength=610)
+        status_label.pack(fill="x", pady=(5, 0))
+        status_label.bind("<Configure>", lambda event: status_label.configure(wraplength=max(1, event.width)))
+        root.bind("<F5>", lambda _: self.refresh.invoke())
+        root.bind("<F6>", lambda _: self.focus_devices())
+        root.bind("<F7>", lambda _: self.toggle_type())
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.show(self.api, self.api.states(), "")
+
+    def toggle_type(self):
+        self.large_type.set(not self.large_type.get())
+        self.apply_type()
+
+    def apply_type(self):
+        for face, original in zip(self.fonts, self.original_sizes):
+            # Tk accepts point sizes (positive) and pixel sizes (negative).
+            larger = max(18, original + 4) if original >= 0 else -max(24, abs(original) + 6)
+            face.configure(size=larger if self.large_type.get() else original)
+        if self.large_type.get():
+            base_height = self.style.lookup("Treeview", "rowheight")
+            normal = self.root.winfo_pixels(base_height) if base_height else 0
+            self.style.configure("LargeType.Treeview", rowheight=max(normal, self.fonts[0].metrics("linespace") + 8))
+            self.tree.configure(style="LargeType.Treeview")
+        else:
+            self.tree.configure(style="Treeview")
+
+    def focus_devices(self):
+        self.tree.focus_set()
+        keys = self.tree.selection() or self.tree.get_children()[:1]
+        if keys:
+            key = keys[0]
+            self.tree.focus(key)
+            self.tree.selection_set(key)
+            self.tree.see(key)
 
     def selected(self):
         keys = self.tree.selection()
@@ -215,6 +259,8 @@ class Desk:
             self.tree.insert("", "end", iid=row.key, values=(row.name, row.domain, row.state))
         if old and old.key in self.rows:
             self.tree.selection_set(old.key)
+            self.tree.focus(old.key)
+            self.tree.see(old.key)
         self.status.set(message or f"{len(rows)} entities. Select a light, fan or switch to control it.")
         self.buttons()
 
