@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "shared-computer-sign-out",
+    "pack_title": "NSW Community Toolkit | Digital inclusion",
+    "title": "Shared computer sign-out card",
+    "intro": "One card per session. Keep it at the desk. Use a booking code in place of a name.",
+    "minimum_text_size": 18,
+    "sections": [
+      {
+        "heading": "When the computer goes out",
+        "lines": [
+          "Computer label or number",
+          "Booking code",
+          "Date and time out",
+          "Due back at"
+        ]
+      },
+      {
+        "heading": "When you finish",
+        "text": "Save a personal copy of files you want to keep. Delete only your own files from Downloads, then from the Recycle Bin or Trash. Sign out of your accounts, close the browser, remove your USB drive and sign out of the computer."
+      },
+      {
+        "heading": "When the computer comes back",
+        "lines": [
+          "Date and time returned"
+        ]
+      }
+    ],
+    "footer": "Sukh Sandhu  |  NSW Community Toolkit"
+  },
+  {
+    "slug": "volunteer-device-help",
+    "title": "Prepare for a device-help session",
+    "intro": "Use this sheet together at a library or community venue. The visitor can take the completed sheet home.",
+    "minimum_text_size": 15,
+    "sections": [
+      {
+        "heading": "Before you meet",
+        "text": "Ask the visitor to bring the device they use and its charger. Offer a quiet seat near a power point and ask what would make the session easier."
+      },
+      {
+        "heading": "Agree on one task",
+        "text": "Ask the visitor to show where they get stuck. A useful goal might be reading a text message without leaning closer.",
+        "lines": [
+          "What would you like to do on your own?"
+        ]
+      },
+      {
+        "heading": "Let the visitor practise",
+        "text": "Ask before touching the device. Let the visitor hold it, unlock it and enter any passwords or codes privately. Explain one step at a time."
+      },
+      {
+        "heading": "Try it once more",
+        "text": "Return to the starting screen. Ask the visitor to repeat the task in their own way. Write down the steps they want to remember.",
+        "lines": [
+          "My first step",
+          "My next step",
+          "Another step, if needed",
+          "Where to get more help (venue or role contact)"
+        ]
+      }
+    ],
+    "footer": "Sukh Sandhu  |  NSW Community Toolkit"
+  },
+  {
+    "slug": "enlarge-phone-text",
+    "title": "Make the text on your phone larger",
+    "intro": "Use the steps for your phone. Notice where the slider starts so you can put it back if you prefer.",
+    "minimum_text_size": 16,
+    "sections": [
+      {
+        "heading": "On an iPhone",
+        "text": "Open Settings. Tap Accessibility, then Display & Text Size. Tap Larger Text and move the slider to the right. For more choices, turn on Larger Accessibility Sizes."
+      },
+      {
+        "heading": "On an Android phone",
+        "text": "Open Settings and search for Font size. Open the matching setting. Move the slider to the right a little at a time. The preview shows how the letters will look."
+      },
+      {
+        "heading": "Check it in an app you use",
+        "text": "Open a message you have already read. Can you read it comfortably and reach the buttons? Return to the same slider to adjust it again. Some apps use their own text size."
+      },
+      {
+        "heading": "Official instructions",
+        "text": "Checked 7 December 2026 using Apple Support and Google Android Accessibility Help.",
+        "links": [
+          [
+            "Apple Support: Make text easier to read on iPhone",
+            "https://support.apple.com/en-au/guide/iphone/iph3c076905a/ios"
+          ],
+          [
+            "Android Accessibility Help: Change text & display settings",
+            "https://support.google.com/accessibility/android/answer/11183305"
+          ]
+        ],
+        "use_link_labels": true
+      }
+    ],
+    "footer": "Sukh Sandhu  |  NSW Community Toolkit"
+  }
+]
