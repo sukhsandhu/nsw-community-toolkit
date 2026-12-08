@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "venue-access-walkthrough",
+    "pack_title": "NSW Community Toolkit | Venue access and first visits",
+    "title": "Walk the route into your venue",
+    "intro": "Start where a visitor would arrive. Follow the route to the meeting space and toilet. Record what you find. Write “unchecked” for anything you could not verify.",
+    "minimum_text_size": 14,
+    "sections": [
+      {
+        "heading": "Start outside",
+        "lines": [
+          "Venue, event and date checked",
+          "Starting point (bus stop, drop-off or parking)",
+          "Route to the entrance, including landmarks and surfaces"
+        ]
+      },
+      {
+        "heading": "Follow the route inside",
+        "lines": [
+          "Step-free entrance, door opening and any locked doors",
+          "Route to seating, including narrow points or steps",
+          "Toilet location, step-free route and any barriers"
+        ]
+      },
+      {
+        "heading": "If the route is blocked or unchecked",
+        "lines": [
+          "Barrier or detail still to check",
+          "Verified alternative route or meeting point, if available",
+          "Who will follow up (role) and by what date?"
+        ]
+      }
+    ],
+    "footer": "Sukh Sandhu  |  NSW Community Toolkit"
+  },
+  {
+    "slug": "first-visit-welcome",
+    "title": "Your first community visit",
+    "intro": "Coming on your own? Ask the welcome volunteer to introduce you or show you a seat. You can also bring a support person. Tell us if you would prefer to settle in quietly.",
+    "minimum_text_size": 14,
+    "sections": [
+      {
+        "heading": "Plan your visit",
+        "lines": [
+          "Meal or meetup name",
+          "Date, arrival time and finish time",
+          "Venue, street address and entrance",
+          "Cost, booking and anything to bring"
+        ]
+      },
+      {
+        "heading": "When you arrive",
+        "text": "Look for the welcome point below. The volunteer can explain what happens first, show you the toilets and help you find the group.",
+        "lines": [
+          "Where to meet the welcome volunteer",
+          "What happens first, and when the meal or activity starts"
+        ]
+      },
+      {
+        "heading": "Questions before you come?",
+        "lines": [
+          "Step-free route, toilet access or any limits to plan for",
+          "For access or food questions, call (role, number and hours)"
+        ]
+      }
+    ],
+    "footer": "Sukh Sandhu  |  NSW Community Toolkit"
+  },
+  {
+    "slug": "change-of-venue",
+    "title": "Venue change",
+    "intro": "This event is moving. Please go to the new venue listed below.",
+    "minimum_text_size": 18,
+    "sections": [
+      {
+        "heading": "Which event is moving?",
+        "lines": [
+          "Event name",
+          "Event date and start time",
+          "Old venue and location"
+        ]
+      },
+      {
+        "heading": "Go to this new venue",
+        "lines": [
+          "New venue name",
+          "Street address and suburb",
+          "Entrance, landmark or step-free route"
+        ]
+      },
+      {
+        "heading": "Need directions? Call or ask in person",
+        "lines": [
+          "Venue phone number or staffed desk location",
+          "Hours you can call or find someone there"
+        ]
+      }
+    ],
+    "footer": "Sukh Sandhu  |  NSW Community Toolkit"
+  }
+]
