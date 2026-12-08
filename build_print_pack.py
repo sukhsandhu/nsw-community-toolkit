@@ -77,8 +77,7 @@ def build(sheets, output):
     canvas = Canvas(buffer, pagesize=A4, invariant=1)
     pack_title = sheets[0].get("pack_title")
     canvas.setTitle(pack_title or "NSW Community Toolkit | Community print pack")
-    if pack_title:
-        canvas.setCreator("Sukh Sandhu | NSW Community Toolkit")
+    canvas.setCreator("Sukh Sandhu | NSW Community Toolkit")
     canvas.setAuthor("Sukh Sandhu")
     for number, sheet in enumerate(sheets, start=1):
         draw(canvas, sheet, len(sheets), number)
@@ -92,6 +91,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     try:
-        build(json.loads(args.sheets.read_text(encoding="utf-8")), args.output)
+        build(json.loads(args.sheets.read_text(encoding="utf-8-sig")), args.output)
     except (ValueError, KeyError, OSError) as error:
         parser.exit(2, f"Cannot build print pack: {error}\n")

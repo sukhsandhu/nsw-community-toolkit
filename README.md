@@ -30,7 +30,21 @@ Venue volunteers can also [try the keyboard-only Device Desk walkthrough](DEVICE
 
 The printable pages read their wording from [digital-inclusion/sheets.json](digital-inclusion/sheets.json). When changing a published sheet, update both that file and its editable Markdown copy. After installing ReportLab, rebuild with `python build_print_pack.py digital-inclusion/sheets.json digital-inclusion/print-pack.pdf`.
 
-## Adapt a print pack
+## Venue access and first visits
+
+[Download the three A4 sheets](access-and-welcome/print-pack.pdf?raw=true) or edit an individual page. Before posting, fill in the local details, confirm the welcome arrangements (including support people) and check the phone number or staffed desk hours.
+
+| Page | Editable sheet | When to use it |
+| --- | --- | --- |
+| 1 | [Venue access walkthrough](access-and-welcome/venue-access-walkthrough.md) | Walk the route a visitor will take. Record barriers, unknowns and the next action. |
+| 2 | [First-visit welcome sheet](access-and-welcome/first-visit-welcome.md) | Tell a newcomer what happens on arrival, what it costs and who can greet them. |
+| 3 | [Large-print change-of-venue notice](access-and-welcome/change-of-venue.md) | Put it at the old entrance so visitors can find the new one or reach a person offline. |
+
+To adapt the PDF, change [the print source](access-and-welcome/sheets.json) and the matching editable page, then run `python build_print_pack.py access-and-welcome/sheets.json access-and-welcome/print-pack.pdf` with ReportLab installed.
+
+For venue planning, the NSW Government covers step-free entry, bathrooms, public transport and sharing access information before an event. Guidance checked 8 December 2026. [Accessible events](https://www.nsw.gov.au/nsw-government/equity-and-diversity/disability-employment/accessibility/accessible-events)
+
+## Adapt the original community sheets
 
 Copy a text file and replace the prompts with local details. Add a phone option wherever possible so people can act on a printed copy. Keep completed handover forms and personal details off the public repository.
 
@@ -47,6 +61,6 @@ The generator also accepts a shorter list of sheets. For example, keep just the 
 
 Service details were checked on 5 December 2026 using [Ask Izzy](https://askizzy.org.au/), the [NSW Government food support guide](https://www.nsw.gov.au/money-and-taxes/cost-of-living-hub/food-and-groceries), the [State Library's NSW library finder](https://eresources.sl.nsw.gov.au/find-public-library-nsw) and [Service NSW](https://www.service.nsw.gov.au/contact-us). Each provider manages its own listings.
 
-For a correction, [open an issue](https://github.com/sukhsandhu/nsw-community-toolkit/issues) with the sheet name, the text that needs changing and a public source if available.
+The [contribution guide](CONTRIBUTING.md) shows a corrected print problem and a fictional device example you can run offline. For a small wording correction, [open an issue](https://github.com/sukhsandhu/nsw-community-toolkit/issues) with the sheet name, the suggested change and how you checked it.
 
 Published by Sukh Sandhu. Original materials and code are available under the [MIT license](LICENSE).

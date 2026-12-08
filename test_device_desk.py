@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 from device_desk import Demo, Entity, HomeAssistant, base_url, device_pages
 
@@ -44,6 +45,16 @@ class FakeServer(BaseHTTPRequestHandler):
 
 
 class DeviceTests(unittest.TestCase):
+    def test_fictional_welcome_room_door_sensor(self):
+        sample = [{"entity_id": "binary_sensor.welcome_door", "state": "on",
+                   "attributes": {"friendly_name": "Welcome room door"}}]
+        api = HomeAssistant("https://venue.example.invalid", "offline-fixture")
+        with patch.object(api, "_request", return_value=sample) as request:
+            rows = api.states()
+        request.assert_called_once_with("states")
+        self.assertEqual(rows, [Entity("binary_sensor.welcome_door", "Welcome room door", "on")])
+        self.assertFalse(rows[0].can_switch)
+
     def test_public_directory_template(self):
         directory = device_pages(Path(__file__).with_name("device-pages.example.json"))
         self.assertEqual(len(directory), 2)
